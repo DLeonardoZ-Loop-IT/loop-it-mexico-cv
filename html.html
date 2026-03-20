@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loop-IT | CV Corporativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      --bg: #0b1012;
+      --bg-soft: #07141f;
+      --card: rgba(7, 20, 31, 0.78);
+      --line: rgba(76, 199, 255, 0.24);
+      --text: #edf8ff;
+      --text-muted: #9eb4c3;
+      --brand: #14d9ff;
+      --brand-2: #256bff;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+      --radius: 18px;
+      --max-width: 1140px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Manrope", sans-serif;
+      background:
+        linear-gradient(96deg, rgba(20, 217, 255, 0.18) 0%, rgba(9, 19, 28, 0) 46%, rgba(37, 107, 255, 0.12) 100%),
+        radial-gradient(circle at 14% 18%, rgba(20, 217, 255, 0.16), transparent 38%),
+        radial-gradient(circle at 86% 10%, rgba(37, 107, 255, 0.14), transparent 34%),
+        linear-gradient(165deg, #020406 0%, #07141f 62%, #03080c 100%);
+      min-height: 100vh;
+    }
+
+    .shell {
+      width: min(var(--max-width), 92vw);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      background: rgba(2, 7, 11, 0.78);
+      border-bottom: 1px solid rgba(76, 199, 255, 0.2);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo-shell {
+      width: clamp(116px, 16vw, 168px);
+      height: 48px;
+      border-radius: 12px;
+      background: #000000;
+      border: 1px solid rgba(76, 199, 255, 0.3);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03), 0 10px 22px rgba(0, 0, 0, 0.42);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-logo-shell {
+      width: clamp(280px, 34vw, 420px);
+      aspect-ratio: 1 / 1;
+      height: auto;
+      background: #000000;
+      padding: 24px;
+      margin-left: auto;
+      margin-bottom: 14px;
+    }
+
+    .logo-shell img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      background: #000000;
+      display: block;
+    }
+
+    .brand {
+      font-family: "Sora", sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .brand span { color: var(--brand); }
+
+    .menu {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.25s ease;
+    }
+
+    .menu a:hover { color: var(--brand); }
+
+    .hero {
+      padding: 92px 0 58px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 30px;
+      align-items: end;
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 14px;
+      align-items: end;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #7ddfff;
+      margin-bottom: 14px;
+      background: rgba(20, 217, 255, 0.12);
+      border: 1px solid rgba(20, 217, 255, 0.35);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Sora", sans-serif;
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.9rem);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 22px;
+      transform: none;
+      animation: none;
+    }
+
+    .hero-card h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: var(--brand);
+    }
+
+    .hero-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: #cfe3dc;
+      font-size: 0.94rem;
+    }
+
+    .hero-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .hero-list i {
+      color: #ffffff;
+      font-size: 1rem;
+      width: 18px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      flex-shrink: 0;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .stat {
+      background: rgba(2, 9, 14, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat strong {
+      display: block;
+      font-family: "Sora", sans-serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      margin-bottom: 6px;
+      color: #f6fcfa;
+    }
+
+    .stat span {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    section { padding: 42px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-muted);
+      max-width: 55ch;
+      line-height: 1.6;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: transform 280ms ease, border-color 280ms ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(63, 208, 164, 0.5);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+
+    .project-media {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(173, 192, 187, 0.2);
+      background: linear-gradient(130deg, rgba(63, 208, 164, 0.12), rgba(230, 182, 85, 0.12));
+      margin-bottom: 14px;
+    }
+
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      align-items: start;
+      background: rgba(2, 9, 14, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .timeline-item .year {
+      font-family: "Sora", sans-serif;
+      color: var(--brand-2);
+      font-size: 0.95rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .timeline-item h3 {
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 0.93rem;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .badge {
+      border: 1px solid rgba(20, 217, 255, 0.35);
+      color: #d7efff;
+      background: rgba(20, 217, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .contact {
+      margin: 20px 0 84px;
+      background:
+        linear-gradient(128deg, rgba(20, 217, 255, 0.13), rgba(37, 107, 255, 0.12)),
+        rgba(3, 10, 16, 0.75);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(24px, 5vw, 40px);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .export-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 70px;
+    }
+
+    .pdf-btn {
+      border: 1px solid rgba(20, 217, 255, 0.45);
+      background: linear-gradient(120deg, rgba(20, 217, 255, 0.2), rgba(37, 107, 255, 0.22));
+      color: #eff8ff;
+      border-radius: 999px;
+      padding: 12px 22px;
+      font-family: "Sora", sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .pdf-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(20, 217, 255, 0.75);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .pdf-btn i {
+      margin-right: 8px;
+    }
+
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      html,
+      body {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .card,
+      .hero-card,
+      .timeline-item,
+      .contact,
+      .stat,
+      .logo-shell {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+
+    .contact p {
+      color: var(--text-muted);
+      margin: 10px 0 0;
+      line-height: 1.7;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: 10px;
+      justify-items: start;
+    }
+
+    .contact-info a,
+    .contact-info span {
+      color: #f4fbf8;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(173, 192, 187, 0.3);
+      background: rgba(10, 16, 18, 0.55);
+      transition: border-color 220ms ease, transform 220ms ease;
+    }
+
+    .social-link:hover {
+      border-color: rgba(63, 208, 164, 0.7);
+      transform: translateY(-1px);
+    }
+
+    .social-link i {
+      width: 18px;
+      height: 18px;
+      fill: #0a66c2;
+      flex-shrink: 0;
+      color: #0a66c2;
+    }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .contact,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-logo-shell {
+        margin: 0;
+      }
+
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { align-items: flex-start; gap: 10px; flex-direction: column; }
+      .menu { gap: 0.7rem; }
+      .hero { padding-top: 68px; }
+      .hero-logo-shell { width: min(100%, 320px); padding: 18px; }
+      .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+      .stats { grid-template-columns: 1fr; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">Loop<span>-IT</span></div>
+      <nav class="menu" aria-label="Secciones principales">
+        <a href="#perfil">Perfil</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#certificaciones">Certificaciones</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="perfil">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">CV Corporativo 2026</span>
+          <h1>Tecnologia, seguridad y ejecucion para crecer con impacto real.</h1>
+          <p>
+            En Loop-IT transformamos retos de infraestructura, conectividad y ciberseguridad en resultados medibles.
+            Este resumen presenta lo que hemos construido junto a gobiernos, corporativos y marcas de alto nivel.
+          </p>
+          <div class="stats">
+            <article class="stat reveal"><strong>23+</strong><span>Años de trayectoria</span></article>
+            <article class="stat reveal"><strong>2,500+</strong><span>Proyectos ejecutados</span></article>
+            <article class="stat reveal"><strong>30,000+</strong><span>Usuarios atendidos</span></article>
+            <article class="stat reveal"><strong>200+</strong><span>Especialistas activos</span></article>
+          </div>
+        </div>
+        <div class="hero-side reveal">
+          <div class="logo-shell hero-logo-shell" aria-label="Logo Loop-IT">
+            <img src="img/logo-negro.jpg" alt="Logo de Loop-IT">
+          </div>
+          <aside class="hero-card" aria-label="Fortalezas Loop-IT">
+            <h3>Fortalezas clave</h3>
+            <ul class="hero-list">
+              <li><i class="bi bi-shield-lock" aria-hidden="true"></i>Arquitectura segura con enfoque Zero Trust</li>
+              <li><i class="bi bi-cpu" aria-hidden="true"></i>Operacion continua y observabilidad avanzada en tiempo real</li>
+              <li><i class="bi bi-diagram-3" aria-hidden="true"></i>Integracion de telecom, data center y nube</li>
+              <li><i class="bi bi-tools" aria-hidden="true"></i>Ejecucion en campo con equipos certificados</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="experiencia" class="reveal">
+      <div class="section-head">
+        <h2>Experiencia y Evolucion</h2>
+        <p>Una trayectoria sostenida en proyectos criticos, desde despliegues regionales hasta operaciones de alta disponibilidad.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-item">
+          <div class="year">2003 - 2010</div>
+          <div>
+            <h3>Fundacion y primeros despliegues empresariales</h3>
+            <p>Construccion de base operativa, estandarizacion de procesos y especializacion en redes corporativas y cableado estructurado.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="year">2011 - 2018</div>
+          <div>
+            <h3>Expansion en sector publico y privado</h3>
+            <p>Ejecucion de soluciones de conectividad, videovigilancia y centros de monitoreo para instituciones y corporativos de alto impacto.</p>
+          </div>
+        </article>
+        <article class="timeline-item">
+          <div class="year">2019 - Hoy</div>
+          <div>
+            <h3>Consolidacion como integrador de tecnologia end-to-end</h3>
+            <p>Integracion de ciberseguridad, analitica y servicios administrados con enfoque en continuidad operativa y escalabilidad, incluyendo proyectos de software a medida para automatizacion y visibilidad ejecutiva.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos" class="reveal">
+      <div class="section-head">
+        <h2>Proyectos Representativos</h2>
+        <p>Casos de exito que demuestran nuestra capacidad para resolver entornos complejos con precision operativa.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="project-media">
+            <img src="img/zacatecas.png" alt="Proyecto C3 Zacatecas">
+          </div>
+          <h3>C3 Zacatecas</h3>
+          <p>Implementacion de infraestructura de videovigilancia y redes criticas para mejorar tiempos de respuesta y coordinacion estatal.</p>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="img/autismo.png" alt="Proyecto Centro de Autismo DIF">
+          </div>
+          <h3>Centro de Autismo DIF</h3>
+          <p>Disenio e integracion de conectividad segura para servicios de atencion especializada con alta disponibilidad.</p>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="img/aztraceneca.jpg" alt="Proyecto AstraZeneca">
+          </div>
+          <h3>AstraZeneca</h3>
+          <p>Fortalecimiento de entornos de data center y seguridad perimetral para operacion farmacéutica corporativa.</p>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="img/tajin.webp" alt="Proyecto Corporativo Tajin">
+          </div>
+          <h3>Corporativo Tajin</h3>
+          <p>Modernizacion de red empresarial y colaboracion interna con enfoque en rendimiento y continuidad del negocio.</p>
+        </article>
+        <article class="card">
+          <div class="project-media">
+            <img src="img/clase-azul.png" alt="Proyecto Hacienda Clase Azul">
+          </div>
+          <h3>Hacienda Clase Azul</h3>
+          <p>Soluciones premium de seguridad y conectividad para activos estrategicos de marca en entornos de alto valor.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="certificaciones" class="reveal">
+      <div class="section-head">
+        <h2>Capacidades y Certificaciones</h2>
+        <p>Equipos y procesos alineados con estandares internacionales para asegurar calidad tecnica y cumplimiento.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Ciberseguridad 🔐</h3>
+          <p>Arquitecturas de proteccion con segmentacion, control de acceso, monitoreo y respuesta a incidentes.</p>
+          <div class="badges">
+            <span class="badge">🛡️ Fortinet NSE</span>
+            <span class="badge">🔑 RBAC</span>
+            <span class="badge">🔒 TLS/SSL</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Infraestructura y Redes 🌐</h3>
+          <p>Disenio, implementacion y optimizacion de redes de alto desempeno para entornos corporativos y gubernamentales.</p>
+          <div class="badges">
+            <span class="badge">📶 Cisco CCNA</span>
+            <span class="badge">🧩 Panduit</span>
+            <span class="badge">⚙️ Alta disponibilidad</span>
+          </div>
+        </article>
+        <article class="card">
+          <h3>Video y Analitica 🎥</h3>
+          <p>Plataformas de video inteligente y monitoreo centralizado para seguridad, control y trazabilidad operativa.</p>
+          <div class="badges">
+            <span class="badge">📹 Hikvision HCSA</span>
+            <span class="badge">🖥️ VMS</span>
+            <span class="badge">👁️ Monitoreo 24/7</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="contact reveal">
+      <div>
+        <h2>Conversemos sobre tu siguiente proyecto.</h2>
+        <p>
+          Loop-IT opera desde Zapopan y brinda cobertura para implementaciones empresariales,
+          soporte especializado y servicios administrados con atencion continua.
+        </p>
+      </div>
+      <div class="contact-info">
+        <a href="mailto:contacto@loop-it.com.mx">contacto@loop-it.com.mx</a>
+        <span>Tel: (33) 4373 0416</span>
+        <span>Avenida Novelistas 5318, Zapopan, Jalisco</span>
+        <span>www.loop-it.com.mx</span>
+        <a class="social-link" href="https://www.linkedin.com/company/loop-it-mexico/posts/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Loop-IT">
+          <i class="bi bi-linkedin" aria-hidden="true"></i>
+          LinkedIn
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+</body>
+</html>
